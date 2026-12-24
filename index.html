@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10150f">
+<title>Lapata SMP | Minecraft Survival</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #10150f;
+  overflow-x: hidden;
+}
+
+/* Minecraft-style background */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(to bottom, rgba(5,12,8,.35), #10150f 95%),
+    linear-gradient(180deg, #182b40 0%, #527b48 48%, #263d22 49%, #10150f 100%);
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background:
+    linear-gradient(90deg, transparent 48%, #182b18 48% 52%, transparent 52%),
+    repeating-linear-gradient(0deg, #263f25 0 45px, #1c321d 45px 90px);
+  opacity: .8;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, transparent 95%, rgba(255,255,255,.035) 95%),
+    linear-gradient(transparent 95%, rgba(255,255,255,.035) 95%);
+  background-size: 55px 55px;
+  opacity: .4;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #a4ff76;
+}
+
+.menu-button {
+  background: #a4ff76;
+  color: #10150f;
+  border: 0;
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  right: 7%;
+  top: 70px;
+  background: #17251a;
+  border: 1px solid #486b3f;
+  border-radius: 10px;
+  min-width: 160px;
+  overflow: hidden;
+}
+
+.menu.show {
+  display: block;
+}
+
+.menu a {
+  display: block;
+  padding: 14px;
+  color: white;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: #304b2b;
+}
+
+/* Hero */
+.hero {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.tag {
+  color: #a4ff76;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(45px, 10vw, 90px);
+  font-weight: 1000;
+  text-shadow: 5px 5px 0 #263d22, 0 0 30px #000;
+}
+
+.hero p {
+  color: #ddd;
+  margin-top: 17px;
+  font-size: 16px;
+}
+
+.start {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 17px 55px;
+  background: #a4ff76;
+  color: #10150f;
+  font-size: 19px;
+  font-weight: 900;
+  text-decoration: none;
+  border-radius: 6px;
+  box-shadow: 0 6px 0 #527b3b;
+  transition: .2s;
+}
+
+.start:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 #527b3b;
+}
+
+/* Sections */
+section {
+  padding: 75px 8%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 25px;
+  color: #a4ff76;
+  text-align: center;
+}
+
+.card {
+  background: rgba(13,22,14,.88);
+  border: 1px solid #45663d;
+  border-radius: 13px;
+  padding: 28px;
+  margin: 15px 0;
+  box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+.server-info {
+  text-align: center;
+}
+
+.server-info p {
+  margin: 18px 0;
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+
+.server-info strong {
+  color: #a4ff76;
+}
+
+.copy {
+  border: none;
+  background: #a4ff76;
+  padding: 9px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* Launch Minecraft */
+.launch-minecraft {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 16px 30px;
+  background: #55c94f;
+  color: white;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  border-radius: 7px;
+  box-shadow: 0 5px 0 #287d29;
+  transition: .2s;
+}
+
+.launch-minecraft:hover {
+  transform: translateY(-3px);
+}
+
+.status {
+  text-align: center;
+  line-height: 1.8;
+}
+
+.rules {
+  line-height: 2;
+  color: #e5e5e5;
+}
+
+.rules li {
+  margin-left: 22px;
+  padding-left: 5px;
+}
+
+.support {
+  text-align: center;
+}
+
+.support a {
+  color: #a4ff76;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.whatsapp {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 20px;
+  border: 1px solid #5b7650;
+  border-radius: 7px;
+  color: #aaa;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #888;
+  background: #080d09;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header { padding: 18px 5%; }
+  section { padding: 55px 6%; }
+  .card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<header>
+  <div class="logo">LAPATA SMP</div>
+
+  <button class="menu-button" onclick="toggleMenu()">
+    ☰ MENU
+  </button>
+
+  <nav class="menu" id="menu">
+    <a href="#server" onclick="toggleMenu()">Server IP</a>
+    <a href="#rules" onclick="toggleMenu()">Rules</a>
+    <a href="#status" onclick="toggleMenu()">Status</a>
+    <a href="#support" onclick="toggleMenu()">Support</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="tag">YOUR WORLD • YOUR ADVENTURE</div>
+  <h1>LAPATA SMP</h1>
+  <p>Explore. Survive. Build. Make your own story.</p>
+
+  <a class="start"
+     href="https://aternos.org/servers/"
+     target="_blank"
+     rel="noopener noreferrer">
+     ▶ START
+  </a>
+</div>
+
+<!-- SERVER INFORMATION -->
+<section id="server">
+  <h2 class="section-title">SERVER INFORMATION</h2>
+
+  <div class="card server-info">
+
+    <p>SERVER IP</p>
+    <p>
+      <strong>SelwinSMP.aternos.me</strong>
+      <button class="copy" onclick="copyText('SelwinSMP.aternos.me')">COPY</button>
+    </p>
+
+    <p>PORT</p>
+    <p>
+      <strong>31476</strong>
+      <button class="copy" onclick="copyText('31476')">COPY</button>
+    </p>
+
+    <p>DYNAMIC IP</p>
+    <p>
+      <strong>louvar.aternos.host:31476</strong>
+      <button class="copy" onclick="copyText('louvar.aternos.host:31476')">COPY</button>
+    </p>
+
+    <!-- LAUNCH MINECRAFT BUTTON -->
+    <a class="launch-minecraft"
+       href="minecraft://">
+       🎮 LAUNCH MINECRAFT
+    </a>
+
+    <p style="font-size:12px;color:#999;margin-top:18px">
+      Minecraft must be installed. Enter the server details manually if needed.
+    </p>
+
+  </div>
+</section>
+
+<!-- SERVER STATUS -->
+<section id="status">
+  <h2 class="section-title">SERVER STATUS</h2>
+
+  <div class="card status">
+    <p>Check the live server status on Aternos.</p>
+
+    <a class="start"
+       href="https://aternos.org/servers/"
+       target="_blank"
+       rel="noopener noreferrer">
+       CHECK STATUS
+    </a>
+
+    <p style="font-size:12px;color:#999;margin-top:18px">
+      Live status is not displayed directly on this website.
+    </p>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <h2 class="section-title">SMP RULES</h2>
+
+  <div class="card">
+    <ol class="rules">
+      <li>Respect every player.</li>
+      <li>No hacking, cheating or unfair modifications.</li>
+      <li>No stealing from other players.</li>
+      <li>No griefing or destroying other players' builds.</li>
+      <li>No abusing or harassing players.</li>
+      <li>Do not spam in chat.</li>
+      <li>Do not use exploits or glitches for unfair advantages.</li>
+      <li>Listen to the server staff.</li>
+      <li>Keep the community friendly and fun.</li>
+      <li>Have fun and enjoy the SMP!</li>
+    </ol>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support">
+  <h2 class="section-title">SUPPORT</h2>
+
+  <div class="card support">
+    <p>Follow and contact us on Instagram.</p>
+
+    <p style="margin-top:20px">
+      <a href="https://www.instagram.com/just_prianshuu/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Instagram: @just_prianshuu
+      </a>
+    </p>
+
+    <div class="whatsapp">
+      WhatsApp Chat — COMING SOON
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 LAPATA SMP • Minecraft Community
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("show");
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Copied: " + text))
+      .catch(() => alert("Please copy manually: " + text));
+  } else {
+    alert("Please copy manually: " + text);
+  }
+}
+
+document.addEventListener("click", function(event) {
+  const menu = document.getElementById("menu");
+  const button = document.querySelector(".menu-button");
+
+  if (!menu.contains(event.target) && !button.contains(event.target)) {
+    menu.classList.remove("show");
+  }
+});
+</script>
+
+</body>
+</html>
